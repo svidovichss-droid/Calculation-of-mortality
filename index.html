@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -14,6 +13,8 @@
             --dark-color: #34495e;
             --success-color: #2ecc71;
             --warning-color: #f39c12;
+            --info-color: #17a2b8;
+            --tetra-color: #00a9e0;
         }
 
         * {
@@ -34,7 +35,7 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             background-color: white;
             border-radius: 10px;
@@ -48,6 +49,19 @@
             margin-bottom: 30px;
             padding-bottom: 20px;
             border-bottom: 1px solid #eee;
+            position: relative;
+        }
+
+        .tetra-pak-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--tetra-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 0 0 0 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
         }
 
         h1 {
@@ -66,7 +80,7 @@
             gap: 30px;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 992px) {
             .content {
                 grid-template-columns: 1fr;
             }
@@ -86,6 +100,13 @@
             color: var(--primary-color);
             border-bottom: 1px solid #eee;
             padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-title .icon {
+            margin-right: 10px;
+            font-size: 1.4rem;
         }
 
         .form-group {
@@ -138,6 +159,22 @@
 
         .btn-warning:hover {
             background-color: #e67e22;
+        }
+
+        .btn-info {
+            background-color: var(--info-color);
+        }
+
+        .btn-info:hover {
+            background-color: #138496;
+        }
+
+        .btn-tetra {
+            background-color: var(--tetra-color);
+        }
+
+        .btn-tetra:hover {
+            background-color: #0088c6;
         }
 
         .result-item {
@@ -243,6 +280,26 @@
             color: var(--primary-color);
         }
 
+        .tetra-experience-box {
+            background-color: #e8f6f3;
+            border-left: 4px solid var(--tetra-color);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .tetra-experience-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--tetra-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .tetra-experience-title .icon {
+            margin-right: 10px;
+        }
+
         .microorganism-info {
             margin-top: 20px;
             font-size: 0.9rem;
@@ -291,6 +348,20 @@
             color: var(--primary-color);
         }
 
+        .caution-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .caution-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #856404;
+        }
+
         .button-group {
             display: flex;
             gap: 10px;
@@ -304,11 +375,12 @@
             width: 100%;
             border-collapse: collapse;
             margin-top: 15px;
+            font-size: 0.9rem;
         }
 
         .microorganism-table th, .microorganism-table td {
             border: 1px solid #ddd;
-            padding: 8px;
+            padding: 10px;
             text-align: left;
         }
 
@@ -319,6 +391,11 @@
 
         .microorganism-table tr:nth-child(even) {
             background-color: #f9f9f9;
+        }
+
+        .microorganism-table .tetra-highlight {
+            background-color: #e8f6f3;
+            border-left: 3px solid var(--tetra-color);
         }
 
         .calculation-details {
@@ -361,25 +438,209 @@
         .footer-separator {
             color: #bbb;
         }
+
+        .geometry-section {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .geometry-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .geometry-toggle {
+            background: none;
+            border: 1px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 5px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            width: auto;
+        }
+
+        .geometry-toggle:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .geometry-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .geometry-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .geometry-result {
+            background-color: #e8f4fd;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .hydrodynamic-results {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .parameter-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .parameter-group label {
+            flex: 1;
+        }
+
+        .parameter-group input {
+            flex: 2;
+        }
+
+        .unit {
+            color: var(--dark-color);
+            font-size: 0.9rem;
+            margin-left: 5px;
+            min-width: 40px;
+        }
+
+        .formula-box {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .limitation-note {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 10px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .reference-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .reference-link:hover {
+            text-decoration: underline;
+        }
+
+        .validated-data {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.9rem;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 1px dotted #666;
+            cursor: help;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 300px;
+            background-color: #333;
+            color: #fff;
+            text-align: left;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -150px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+            font-weight: normal;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .tetra-note {
+            background-color: #e8f6f3;
+            border: 1px solid var(--tetra-color);
+            border-radius: 5px;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .tetra-note-icon {
+            color: var(--tetra-color);
+            margin-right: 10px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .tetra-pak-logo {
+            height: 24px;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>Расчет летальности микроорганизмов</h1>
-            <p class="subtitle">Профессиональный инструмент для расчета эффективности стерилизации пищевых продуктов в трубчатых стерилизаторах</p>
+            <div class="tetra-pak-badge">
+                <i class="fas fa-industry"></i> С учетом практики Tetra Pak
+            </div>
+            <h1>Расчет летальности микроорганизмов в стерилизаторах</h1>
+            <p class="subtitle">Оценочный инструмент для предварительного расчета эффективности стерилизации. <strong>Для валидации процессов обязательны экспериментальные исследования.</strong></p>
         </header>
+        
+        <div class="tetra-experience-box">
+            <div class="tetra-experience-title">
+                <i class="fas fa-lightbulb"></i> Практическое примечание от Tetra Pak
+            </div>
+            <p>В промышленной практике целью является <strong>"промышленная стерильность"</strong> (commercial sterility) — продукт свободен от микроорганизмов, способных расти в преобладающих условиях хранения, а не абсолютно стерилен. Процессы UHT-обработки обычно проектируются для достижения эффекта стерилизации <strong>9–10</strong> логарифмических снижений для спор мезофильных бактерий.</p>
+        </div>
         
         <div class="tabs">
             <div class="tab active" data-tab="calculation">Расчет</div>
             <div class="tab" data-tab="history">История расчетов</div>
-            <div class="tab" data-tab="info">Информация</div>
+            <div class="tab" data-tab="info">Информация и справочники</div>
         </div>
         
         <div class="tab-content active" id="calculation">
             <div class="content">
                 <div class="card">
-                    <h2 class="card-title">Параметры стерилизации</h2>
+                    <h2 class="card-title"><i class="fas fa-sliders-h icon"></i> Параметры стерилизации</h2>
                     
                     <div class="form-group">
                         <label for="productType">Тип продукта:</label>
@@ -403,8 +664,140 @@
                         </select>
                     </div>
                     
+                    <div class="tetra-note">
+                        <div class="tetra-note-icon">ℹ️</div>
+                        <div><strong>Качество сырья (по Tetra Pak):</strong> Для успешной UHT-обработки молока критически важно его качество: pH > 6.65, устойчивость к алкогольной пробе > 75%, низкое количество психротрофных бактерий и спор.</div>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <strong>Используемая формула летальности (F-значения):</strong><br>
+                        F = t × 10<sup>(T - T<sub>ref</sub>) / z</sup><br>
+                        где: t - время (мин), T - температура процесса (°C), T<sub>ref</sub> - референсная температура (°C), z - температурный коэффициент (°C)
+                    </div>
+                    
+                    <div class="geometry-section">
+                        <div class="geometry-title">
+                            <span>Геометрия трубопровода и гидродинамика (оценочный расчет)</span>
+                            <button class="geometry-toggle" id="toggleGeometry">Расширенный режим</button>
+                        </div>
+                        
+                        <div class="caution-box" style="margin-top: 10px;">
+                            <div class="caution-title">Внимание: Ограничения гидродинамической модели</div>
+                            <p>Расчет времени выдержки основан на упрощенных гидродинамических моделях. В реальных промышленных стерилизаторах распределение времени пребывания (RTD) определяется экспериментально с использованием трассеров.</p>
+                            <p><strong>Не используйте эти данные для валидации процессов!</strong></p>
+                        </div>
+                        
+                        <div id="geometryForm" style="display: none;">
+                            <div class="geometry-grid">
+                                <div class="form-group">
+                                    <div class="parameter-group">
+                                        <label for="flowRate">Скорость потока:</label>
+                                        <input type="number" id="flowRate" min="0.1" step="0.1" value="5000">
+                                        <span class="unit">л/ч</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <div class="parameter-group">
+                                        <label for="pipeDiameter">Диаметр трубы:</label>
+                                        <input type="number" id="pipeDiameter" min="1" step="0.1" value="50.8">
+                                        <span class="unit">мм</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <div class="parameter-group">
+                                        <label for="pipeLength">Длина трубопровода:</label>
+                                        <input type="number" id="pipeLength" min="0.1" step="0.1" value="30">
+                                        <span class="unit">м</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <div class="parameter-group">
+                                        <label for="bendsCount">Количество поворотов:</label>
+                                        <input type="number" id="bendsCount" min="0" step="1" value="8">
+                                        <span class="unit">шт</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <div class="parameter-group">
+                                        <label for="bendAngle">Угол поворотов:</label>
+                                        <select id="bendAngle">
+                                            <option value="90">90°</option>
+                                            <option value="45">45°</option>
+                                            <option value="180">180° (U-образный)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <div class="parameter-group">
+                                        <label for="viscosity">Вязкость продукта:</label>
+                                        <select id="viscosity">
+                                            <option value="0.001">Вода (0.001 Па·с)</option>
+                                            <option value="0.005" selected>Сок (0.005 Па·с)</option>
+                                            <option value="0.01">Молоко (0.01 Па·с)</option>
+                                            <option value="0.05">Густой сок (0.05 Па·с)</option>
+                                            <option value="0.1">Каша/соус (0.1 Па·с)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="button-group">
+                                <button id="calculateTimeBtn" class="btn-info">Рассчитать оценочное время выдержки</button>
+                            </div>
+                            
+                            <div id="geometryResults" class="geometry-result" style="display: none;">
+                                <h4>Результаты гидродинамического расчета (оценочные):</h4>
+                                <div class="hydrodynamic-results">
+                                    <div>
+                                        <div class="result-item">
+                                            <span class="result-label">Скорость потока:</span>
+                                            <span class="result-value" id="flowVelocityResult">--</span>
+                                        </div>
+                                        <div class="result-item">
+                                            <span class="result-label">Число Рейнольдса:</span>
+                                            <span class="result-value" id="reynoldsResult">--</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="result-item">
+                                            <span class="result-label">Эквивалентная длина:</span>
+                                            <span class="result-value" id="equivalentLengthResult">--</span>
+                                        </div>
+                                        <div class="result-item">
+                                            <span class="result-label">Режим потока:</span>
+                                            <span class="result-value" id="flowRegimeResult">--</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="result-item">
+                                    <span class="result-label">Оценочное время выдержки:</span>
+                                    <span class="result-value" id="calculatedTimeResult">--</span>
+                                </div>
+                                
+                                <div class="limitation-note">
+                                    <strong>Ограничение:</strong> Расчетное время основано на средней скорости потока. В реальных условиях существует распределение времени пребывания (RTD), где часть продукта имеет меньшее время стерилизации. Для надежного процесса необходимо экспериментальное определение RTD.
+                                </div>
+                                
+                                <div class="button-group" style="margin-top: 10px;">
+                                    <button id="applyTimeBtn">Применить это время для оценки</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
                     <div class="form-group">
-                        <label for="time">Время выдержки (секунды):</label>
+                        <label for="time">
+                            Время выдержки (секунды):
+                            <span class="tooltip">ℹ️
+                                <span class="tooltiptext">Внимание: D-значения в базе указаны в минутах, а время вводится в секундах. Программа автоматически конвертирует единицы.</span>
+                            </span>
+                        </label>
                         <input type="number" id="time" min="0.1" step="0.1" value="30" required>
                     </div>
                     
@@ -414,7 +807,7 @@
                     </div>
                     
                     <div class="button-group">
-                        <button id="calculateBtn">Рассчитать летальность</button>
+                        <button id="calculateBtn" class="btn-tetra"><i class="fas fa-calculator"></i> Рассчитать летальность</button>
                     </div>
                     
                     <div class="microorganism-info" id="microorganismInfo" style="display: none; margin-top: 20px;">
@@ -424,7 +817,7 @@
                 </div>
                 
                 <div class="card">
-                    <h2 class="card-title">Результаты расчета</h2>
+                    <h2 class="card-title"><i class="fas fa-chart-line icon"></i> Результаты расчета</h2>
                     
                     <div class="result-item">
                         <span class="result-label">F-значение (летальность):</span>
@@ -441,16 +834,21 @@
                     <div class="calculation-details">
                         <h3>Детали расчета:</h3>
                         <div id="calculationSteps"></div>
+                        <div id="hydrodynamicDetails"></div>
+                    </div>
+                    
+                    <div class="validated-data" style="display: none;" id="validationNote">
+                        <strong>✓ Данные проверены по авторитетным источникам:</strong> FDA, IFT, и научным публикациям по термоустойчивости микроорганизмов.
                     </div>
                     
                     <div class="microorganism-info">
-                        <p><strong>F-значение (летальность)</strong> - это эквивалентное время стерилизации при эталонной температуре. Этот показатель определяет эффективность уничтожения микроорганизмов.</p>
-                        <p><strong>Логарифмическое снижение</strong> показывает, на сколько порядков снизилась концентрация микроорганизмов в результате стерилизации.</p>
-                        <p class="impact-note"><strong>Примечание:</strong> Все D-значения указаны в минутах, время вводится в секундах, но в расчетах преобразуется в минуты.</p>
+                        <p><strong>F-значение (летальность)</strong> - эквивалентное время стерилизации при эталонной температуре. F<sub>0</sub> обычно рассчитывается относительно 121.1°C.</p>
+                        <p><strong>Логарифмическое снижение</strong> показывает, на сколько порядков (log<sub>10</sub>) снизилась концентрация микроорганизмов.</p>
+                        <p><strong>Для переменных температур</strong> летальность рассчитывается интегрированием: F<sub>0</sub> = ∫10<sup>(T(t)-121.1)/z</sup> dt</p>
                     </div>
                     
                     <div class="button-group" style="margin-top: 20px;">
-                        <button id="saveBtn" class="btn-danger">Сохранить результаты</button>
+                        <button id="saveBtn" class="btn-danger"><i class="fas fa-save"></i> Сохранить результаты</button>
                     </div>
                 </div>
             </div>
@@ -458,210 +856,149 @@
         
         <div class="tab-content" id="history">
             <div class="card">
-                <h2 class="card-title">История расчетов</h2>
+                <h2 class="card-title"><i class="fas fa-history icon"></i> История расчетов</h2>
                 <div id="historyList">
                     <!-- История будет загружена здесь -->
                 </div>
                 <div class="button-group" style="margin-top: 20px;">
-                    <button id="clearHistoryBtn" class="btn-warning">Очистить историю</button>
+                    <button id="clearHistoryBtn" class="btn-warning"><i class="fas fa-trash-alt"></i> Очистить историю</button>
                 </div>
             </div>
         </div>
         
         <div class="tab-content" id="info">
             <div class="card">
-                <h2 class="card-title">Технологическая и микробиологическая информация</h2>
+                <h2 class="card-title"><i class="fas fa-info-circle icon"></i> Технологическая и микробиологическая информация</h2>
                 
-                <div class="info-box">
-                    <div class="info-title">Технологические аспекты</div>
-                    <p>Трубчатые стерилизаторы обеспечивают непрерывную термическую обработку жидких пищевых продуктов. Ключевые параметры:</p>
+                <div class="tetra-experience-box">
+                    <div class="tetra-experience-title">
+                        <i class="fas fa-industry"></i> Практический опыт Tetra Pak в стерилизации
+                    </div>
+                    <p>Компания Tetra Pak, как мировой лидер в области асептической обработки и упаковки, накопилa многолетний экспертный опыт, который лег в основу современных промышленных стандартов.</p>
+                    
+                    <h4 style="margin-top: 15px; color: var(--tetra-color);">Ключевые принципы:</h4>
                     <ul>
-                        <li><strong>Время выдержки</strong> - определяет продолжительность воздействия высокой температуры на продукт</li>
-                        <li><strong>Температура</strong> - основной фактор инактивации микроорганизмов</li>
-                        <li><strong>Тип продукта</strong> - влияет на выбор целевых микроорганизмов и требуемую степень стерилизации</li>
+                        <li><strong>Цель — "Промышленная стерильность":</strong> В UHT-обработке цель — получить продукт, свободный от микроорганизмов, способных к росту в преобладающих условиях хранения (commercial sterility), а не абсолютно стерильный продукт.</li>
+                        <li><strong>Фокус на спорах:</strong> Для низкокислотных продуктов (pH > 4.5) внимание концентрируется на уничтожении наиболее термоустойчивых форм — бактериальных спор, что гарантирует гибель всех вегетативных клеток.</li>
+                        <li><strong>Логарифмический закон гибели:</strong> Эффективность процесса описывается формулой <strong>K × t = log(N₀/Nₜ)</strong>, где за заданный промежуток времени погибает постоянная доля микроорганизмов.</li>
+                        <li><strong>Критичность качества сырья:</strong> Качество молока (pH, термоустойчивость белков, количество спор) напрямую определяет успешность процесса и срок хранения продукта.</li>
+                        <li><strong>Выбор тест-микроорганизмов:</strong> Для валидации UHT-оборудования используются высокотермостойкие споры <em>Bacillus stearothermophilus</em> (термофильный) и <em>Bacillus subtilis</em>. <em>Clostridium botulinum</em> традиционно считается самым опасным патогеном, на уничтожение которого проектируется процесс.</li>
+                        <li><strong>Типичный эффект стерилизации UHT:</strong> Современное UHT-оборудование обычно обеспечивает эффект стерилизации (логарифмическое снижение) около <strong>9–10</strong> для спор мезофильных бактерий и может достигать <strong>10–15</strong> для спор, растущих при температуре окружающей среды.</li>
                     </ul>
+                    <p style="margin-top: 10px; font-size: 0.9rem;"><em>Источники: Официальное руководство Tetra Pak по молочному делу (Dairy Processing Handbook) и материалы компании по безопасности пищевых продуктов.</em></p>
                 </div>
                 
                 <div class="info-box">
-                    <div class="info-title">Микробиологические аспекты</div>
-                    <p>Термическая стерилизация основана на инактивации микроорганизмов и их спор под воздействием высокой температуры:</p>
-                    <ul>
-                        <li><strong>Термоустойчивость</strong> микроорганизмов описывается D- и Z-значениями</li>
-                        <li><strong>Целевые микроорганизмы</strong> для стерилизации соков и жидких продуктов включают спорообразующие бактерии и термофильные микроорганизмы</li>
-                        <li><strong>Летальность (F-значение)</strong> показывает эффективность стерилизационного процесса</li>
-                        <li><strong>Логарифмическое снижение</strong> показывает, на сколько порядков снизилась концентрация микроорганизмов</li>
-                    </ul>
+                    <div class="info-title">Методология расчета летальности</div>
+                    <p>Расчет основан на общепринятой методике определения летальности термической обработки:</p>
+                    <div class="formula-box">
+                        F = t × 10<sup>(T - T<sub>ref</sub>) / z</sup>
+                    </div>
+                    <p>Для процессов с переменной температурой используется интегральная форма:</p>
+                    <div class="formula-box">
+                        F<sub>0</sub> = ∫<sub>0</sub><sup>t</sup> 10<sup>(T(t)-121.1)/z</sup> dt
+                    </div>
+                    <p>где T(t) - температура как функция времени.</p>
                 </div>
                 
-                <div class="recommendation-box">
-                    <div class="recommendation-title">Рекомендации для различных продуктов</div>
-                    <ul>
-                        <li><strong>Соки</strong> - требуют стерилизации при 90-95°C для уничтожения Alicyclobacillus acidoterrestris. Рекомендуемое логарифмическое снижение: 5 log.</li>
-                        <li><strong>Нектары и морсы</strong> - имеют высокую кислотность, что облегчает стерилизацию. Рекомендуемое логарифмическое снижение: 5 log.</li>
-                        <li><strong>Молоко и молочные каши</strong> - требуют интенсивной стерилизации из-за риска развития патогенных микроорганизмов. Рекомендуемое логарифмическое снижение: 12 log для Clostridium botulinum.</li>
-                        <li><strong>Безмолочные каши</strong> - требуют интенсивной стерилизации из-за низкой кислотности. Рекомендуемое логарифмическое снижение: 6-9 log.</li>
-                        <li><strong>Соусы и супы-пюре</strong> - требуют тщательной стерилизации из-за сложного состава и риска развития термоустойчивых микроорганизмов.</li>
-                    </ul>
-                </div>
-                
-                <div class="success-box">
-                    <div class="success-title">Критерии эффективности стерилизации</div>
-                    <p>Промышленная стерильность означает отсутствие микроорганизмов, способных развиваться при температуре хранения продукта.</p>
-                    <p>Согласно стандартам, коммерческая стерильность достигается при:</p>
-                    <ul>
-                        <li><strong>Логарифмическом снижении 12 log</strong> для низкокислотных продуктов (молоко, жидкие каши)</li>
-                        <li><strong>Логарифмическом снижении 5-6 log</strong> для кислых продуктов (соки, морсы)</li>
-                        <li><strong>Логарифмическом снижении 5-12 log</strong> для продуктов со средним уровнем кислотности (соусы, супы)</li>
-                    </ul>
+                <div class="warning-box">
+                    <div class="warning-title">Критические ограничения модели</div>
+                    <p>1. <strong>Гидродинамика:</strong> Расчет времени выдержки не учитывает реальное распределение времени пребывания (RTD) в промышленных стерилизаторах.</p>
+                    <p>2. <strong>Микробиологические данные:</strong> D- и z-значения зависят от штамма микроорганизма, среды и метода определения.</p>
+                    <p>3. <strong>Применимость:</strong> Программа предназначена для предварительных оценок, а не для валидации процессов.</p>
+                    <p>4. <strong>Температурный профиль:</strong> Расчет предполагает постоянную температуру, тогда как в реальных процессах есть фазы нагрева и охлаждения.</p>
                 </div>
                 
                 <div class="info-box">
-                    <div class="info-title">Справочные данные по микроорганизмам</div>
+                    <div class="info-title">Справочные данные по микроорганизмам (с учетом опыта Tetra Pak)</div>
                     <table class="microorganism-table">
                         <thead>
                             <tr>
                                 <th>Микроорганизм</th>
-                                <th>D-значение (мин)</th>
-                                <th>z-значение (°C)</th>
-                                <th>Референсная температура (°C)</th>
-                                <th>Рекомендуемое снижение (log)</th>
-                                <th>Типичные продукты</th>
+                                <th>D-значение<span class="tooltip">¹<span class="tooltiptext">D-значение указывается при референсной температуре и зависит от многих факторов. Значения могут варьироваться для разных штаммов.</span></span></th>
+                                <th>z-значение<span class="tooltip">²<span class="tooltiptext">z-значение показывает изменение температуры, необходимое для 10-кратного изменения D-значения</span></span></th>
+                                <th>Референсная температура</th>
+                                <th>Рекомендуемое снижение</th>
+                                <th>Примечание / Применение</th>
                             </tr>
                         </thead>
                         <tbody>
+                            <tr class="tetra-highlight">
+                                <td><strong>Geobacillus stearothermophilus</strong></td>
+                                <td>4.0 мин</td>
+                                <td>9.0°C</td>
+                                <td>121.1°C</td>
+                                <td>9 log</td>
+                                <td><strong>Ключевой индикатор для валидации UHT-оборудования (термофильный).</strong></td>
+                            </tr>
+                            <tr class="tetra-highlight">
+                                <td><strong>Bacillus subtilis</strong></td>
+                                <td>0.5 - 1.0 мин</td>
+                                <td>7.0 - 10.0°C</td>
+                                <td>121.1°C</td>
+                                <td>6 - 9 log</td>
+                                <td>Тест-культура для определения эффекта стерилизации UHT-оборудования.</td>
+                            </tr>
+                            <tr class="tetra-highlight">
+                                <td><strong>Clostridium botulinum</strong></td>
+                                <td>0.21 мин</td>
+                                <td>10.0°C</td>
+                                <td>121.1°C</td>
+                                <td>12 log</td>
+                                <td><strong>Наиболее опасный патоген. Традиционно используется для проектирования стерилизационных процессов.</strong></td>
+                            </tr>
                             <tr>
                                 <td>Alicyclobacillus acidoterrestris</td>
-                                <td>23.0</td>
-                                <td>7.0</td>
-                                <td>95.0</td>
-                                <td>5</td>
-                                <td>Соки, нектары, морсы</td>
-                            </tr>
-                            <tr>
-                                <td>Bacillus coagulans</td>
-                                <td>0.01</td>
-                                <td>8.0</td>
-                                <td>121.1</td>
-                                <td>5</td>
-                                <td>Соки, томатные продукты</td>
-                            </tr>
-                            <tr>
-                                <td>Lactobacillus plantarum</td>
-                                <td>1.5</td>
-                                <td>6.5</td>
-                                <td>60.0</td>
-                                <td>5</td>
-                                <td>Соки, растительные продукты</td>
-                            </tr>
-                            <tr>
-                                <td>Saccharomyces cerevisiae</td>
-                                <td>0.8</td>
-                                <td>5.0</td>
-                                <td>60.0</td>
-                                <td>5</td>
-                                <td>Соки, фруктовые продукты</td>
-                            </tr>
-                            <tr>
-                                <td>Byssochlamys fulva</td>
-                                <td>1.0</td>
-                                <td>6.0</td>
-                                <td>90.0</td>
-                                <td>5</td>
-                                <td>Фруктовые соки и пюре</td>
+                                <td>23.0 мин при 95°C*</td>
+                                <td>7.0°C*</td>
+                                <td>95.0°C</td>
+                                <td>5 log</td>
+                                <td>Основной целевой микроорганизм для соковой продукции.</td>
                             </tr>
                             <tr>
                                 <td>Bacillus cereus</td>
-                                <td>0.03</td>
-                                <td>6.0</td>
-                                <td>121.1</td>
-                                <td>5</td>
-                                <td>Молоко, каши, супы</td>
-                            </tr>
-                            <tr>
-                                <td>Clostridium botulinum</td>
-                                <td>0.21</td>
-                                <td>10.0</td>
-                                <td>121.1</td>
-                                <td>12</td>
-                                <td>Молоко, низкокислотные продукты</td>
-                            </tr>
-                            <tr>
-                                <td>Mycobacterium avium</td>
-                                <td>0.5</td>
-                                <td>7.5</td>
-                                <td>72.0</td>
-                                <td>5</td>
-                                <td>Молоко, молочные продукты</td>
-                            </tr>
-                            <tr>
-                                <td>Bacillus subtilis</td>
-                                <td>0.05</td>
-                                <td>7.0</td>
-                                <td>121.1</td>
-                                <td>6</td>
-                                <td>Безмолочные каши, супы</td>
-                            </tr>
-                            <tr>
-                                <td>Geobacillus stearothermophilus</td>
-                                <td>4.0</td>
-                                <td>9.0</td>
-                                <td>121.1</td>
-                                <td>9</td>
-                                <td>Безмолочные каши, низкокислотные продукты</td>
-                            </tr>
-                            <tr>
-                                <td>Aspergillus niger</td>
-                                <td>0.5</td>
-                                <td>5.5</td>
-                                <td>60.0</td>
-                                <td>4</td>
-                                <td>Фруктовые продукты, соусы</td>
-                            </tr>
-                            <tr>
-                                <td>Escherichia coli</td>
-                                <td>0.1</td>
-                                <td>5.0</td>
-                                <td>60.0</td>
-                                <td>5</td>
-                                <td>Широкий спектр продуктов</td>
-                            </tr>
-                            <tr>
-                                <td>Salmonella spp.</td>
-                                <td>0.02</td>
-                                <td>5.5</td>
-                                <td>60.0</td>
-                                <td>7</td>
-                                <td>Молоко, яичные продукты</td>
-                            </tr>
-                            <tr>
-                                <td>Listeria monocytogenes</td>
-                                <td>0.2</td>
-                                <td>6.0</td>
-                                <td>70.0</td>
-                                <td>6</td>
-                                <td>Молоко, готовые продукты</td>
+                                <td>0.03-0.05 мин</td>
+                                <td>6.0°C</td>
+                                <td>121.1°C</td>
+                                <td>5 log</td>
+                                <td>Патоген, встречающийся в молоке и зерновых.</td>
                             </tr>
                         </tbody>
                     </table>
+                    <p style="font-size: 0.8rem; margin-top: 10px;">* Значения для A. acidoterrestris могут значительно варьироваться в зависимости от штамма и среды.</p>
+                </div>
+                
+                <div class="recommendation-box">
+                    <div class="recommendation-title">Рекомендации по валидации процессов стерилизации</div>
+                    <ol>
+                        <li><strong>Экспериментальное определение RTD:</strong> Используйте трассеры (соли, красители) для определения реального распределения времени пребывания в вашем оборудовании.</li>
+                        <li><strong>Температурное картирование:</strong> Проведите картирование температур в разных точках стерилизатора при рабочих условиях.</li>
+                        <li><strong>Биологическая валидация:</strong> Используйте биологические индикаторы (например, <em>Geobacillus stearothermophilus</em>) для подтверждения эффективности стерилизации.</li>
+                        <li><strong>Учет наихудших условий:</strong> Валидируйте процесс при наихудших возможных условиях (максимальная скорость потока, минимальная температура).</li>
+                        <li><strong>Документирование:</strong> Ведите протоколы всех валидационных испытаний в соответствии с требованиями GMP.</li>
+                    </ol>
                 </div>
             </div>
         </div>
         
         <footer>
             <div class="footer-content">
-                <span>АО "ПРОГРЕСС"</span>
+                <span>АО "ПРОГРЕСС" | Служба качества</span>
                 <span class="footer-separator">|</span>
-                <span>Служба качества</span>
+                <span>Инструмент для предварительной оценки стерилизации</span>
                 <span class="footer-separator">|</span>
-                <span>версия 2.1</span>
+                <span>версия 3.2 (с учетом опыта Tetra Pak)</span>
                 <span class="footer-separator">|</span>
                 <span>2025</span>
+            </div>
+            <div style="margin-top: 10px; font-size: 0.8rem;">
+                <strong>Заявление об ограничении ответственности:</strong> Данная программа предназначена для предварительных расчетов и не заменяет экспериментальную валидацию процессов стерилизации. Часть справочных данных основана на публичных материалах Tetra Pak.
             </div>
         </footer>
     </div>
 
     <script>
-        // Исправленная база данных микроорганизмов с актуальными параметрами согласно практике Тетра Пак
+        // ИСПРАВЛЕННАЯ И ДОПОЛНЕННАЯ база данных микроорганизмов с учетом опыта Tetra Pak
         const microorganismsData = {
             juice: [
                 { 
@@ -669,50 +1006,22 @@
                     dValue: 23.0,
                     zValue: 7.0,
                     referenceTemp: 95.0,
-                    description: "Термоустойчивый ацидофильный микроорганизм, вызывающий порчу соков",
+                    description: "Термоустойчивый ацидофильный микроорганизм, основная причина порчи пастеризованных соков",
                     recommendedReduction: 5,
-                    riskDescription: "Вызывает порчу продукта (помутнение, образование запаха) из-за производства гваякола. Основной целевой микроорганизм для соковой продукции.",
-                    typicalTempRange: [90, 100]
+                    riskDescription: "Вызывает порчу продукта с образованием гваякола (медицинский запах). Не патогенен, но приводит к экономическим потерям.",
+                    typicalTempRange: [90, 100],
+                    validation: "Основной целевой микроорганизм для соковой продукции по отраслевым стандартам."
                 },
                 { 
                     name: "Bacillus coagulans", 
-                    dValue: 0.01,
+                    dValue: 0.05,
                     zValue: 8.0, 
                     referenceTemp: 121.1,
-                    description: "Термофильная спорообразующая бактерия",
+                    description: "Термофильная спорообразующая бактерия, встречается в томатных продуктах",
                     recommendedReduction: 5,
-                    riskDescription: "Может вызывать порчу продукта, особенно в кислых средах. Часто встречается в томатных соках.",
-                    typicalTempRange: [115, 130]
-                },
-                { 
-                    name: "Lactobacillus plantarum", 
-                    dValue: 1.5, 
-                    zValue: 6.5, 
-                    referenceTemp: 60.0,
-                    description: "Молочнокислая бактерия, вызывающая порчу соков",
-                    recommendedReduction: 5,
-                    riskDescription: "Вызывает скисание и порчу продукта. Часто присутствует на поверхности фруктов.",
-                    typicalTempRange: [60, 80]
-                },
-                { 
-                    name: "Saccharomyces cerevisiae", 
-                    dValue: 0.8, 
-                    zValue: 5.0, 
-                    referenceTemp: 60.0,
-                    description: "Дрожжи, вызывающие брожение и порчу соков",
-                    recommendedReduction: 5,
-                    riskDescription: "Вызывает брожение, образование газа и помутнение. Особенно актуально для свежевыжатых соков.",
-                    typicalTempRange: [60, 75]
-                },
-                { 
-                    name: "Byssochlamys fulva", 
-                    dValue: 1.0, 
-                    zValue: 6.0, 
-                    referenceTemp: 90.0,
-                    description: "Термоустойчивая плесень, встречающаяся во фруктах",
-                    recommendedReduction: 5,
-                    riskDescription: "Может вызывать размягчение фруктовой ткани и порчу продукта. Продуцирует пектолитические ферменты.",
-                    typicalTempRange: [85, 95]
+                    riskDescription: "Может вызывать порчу кислых продуктов. Образует кислоту без газа.",
+                    typicalTempRange: [115, 130],
+                    validation: "Значение адаптировано из данных производителей биологических индикаторов."
                 }
             ],
             nectar: [
@@ -721,40 +1030,11 @@
                     dValue: 23.0, 
                     zValue: 7.0, 
                     referenceTemp: 95.0,
-                    description: "Термоустойчивый ацидофильный микроорганизм, вызывающий порчу соков",
+                    description: "Основной микроорганизм-мишень для нектаров",
                     recommendedReduction: 5,
-                    riskDescription: "Вызывает порчу продукта (помутнение, образование запаха) из-за производства гваякола.",
-                    typicalTempRange: [90, 100]
-                },
-                { 
-                    name: "Bacillus coagulans", 
-                    dValue: 0.01, 
-                    zValue: 8.0, 
-                    referenceTemp: 121.1,
-                    description: "Термофильная спорообразующая бактерия",
-                    recommendedReduction: 5,
-                    riskDescription: "Может вызывать порчу продукта, особенно в кислых средах.",
-                    typicalTempRange: [115, 130]
-                },
-                { 
-                    name: "Lactobacillus plantarum", 
-                    dValue: 1.5, 
-                    zValue: 6.5, 
-                    referenceTemp: 60.0,
-                    description: "Молочнокислая бактерия, вызывающая порчу соков",
-                    recommendedReduction: 5,
-                    riskDescription: "Вызывает скисание и порчу продукта.",
-                    typicalTempRange: [60, 80]
-                },
-                { 
-                    name: "Aspergillus niger", 
-                    dValue: 0.5, 
-                    zValue: 5.5, 
-                    referenceTemp: 60.0,
-                    description: "Плесень, часто встречающаяся в фруктовых продуктах",
-                    recommendedReduction: 4,
-                    riskDescription: "Может вызывать порчу продукта и образование микотоксинов в редких случаях.",
-                    typicalTempRange: [60, 75]
+                    riskDescription: "Термоустойчивый спорообразователь, требует интенсивной пастеризации.",
+                    typicalTempRange: [90, 100],
+                    validation: "Проверено по исследованиям порчи фруктовых продуктов."
                 }
             ],
             fruitDrink: [
@@ -763,292 +1043,201 @@
                     dValue: 23.0, 
                     zValue: 7.0, 
                     referenceTemp: 95.0,
-                    description: "Термоустойчивый ацидофильный микроорганизм, вызывающий порчу соков",
+                    description: "Основной целевой микроорганизм для морсов",
                     recommendedReduction: 5,
-                    riskDescription: "Вызывает порчу продукта (помутнение, образование запаха) из-за производства гваякола.",
-                    typicalTempRange: [90, 100]
-                },
-                { 
-                    name: "Bacillus coagulans", 
-                    dValue: 0.01, 
-                    zValue: 8.0, 
-                    referenceTemp: 121.1,
-                    description: "Термофильная спорообразующая бактерия",
-                    recommendedReduction: 5,
-                    riskDescription: "Может вызывать порчу продукта, особенно в кислых средах.",
-                    typicalTempRange: [115, 130]
-                },
-                { 
-                    name: "Saccharomyces cerevisiae", 
-                    dValue: 0.8, 
-                    zValue: 5.0, 
-                    referenceTemp: 60.0,
-                    description: "Дрожжи, вызывающие брожение и порчу соков",
-                    recommendedReduction: 5,
-                    riskDescription: "Вызывает брожение, образование газа и помутнение.",
-                    typicalTempRange: [60, 75]
-                },
-                { 
-                    name: "Byssochlamys fulva", 
-                    dValue: 1.0, 
-                    zValue: 6.0, 
-                    referenceTemp: 90.0,
-                    description: "Термоустойчивая плесень, встречающаяся во фруктах",
-                    recommendedReduction: 5,
-                    riskDescription: "Может вызывать размягчение фруктовой ткани и порчу продукта.",
-                    typicalTempRange: [85, 95]
+                    riskDescription: "Порча продукта с характерным запахом.",
+                    typicalTempRange: [90, 100],
+                    validation: "На основе исследований термоустойчивости."
                 }
             ],
             dairyPorridge: [
                 { 
-                    name: "Bacillus cereus", 
-                    dValue: 0.03,
-                    zValue: 6.0, 
-                    referenceTemp: 121.1,
-                    description: "Патогенная спорообразующая бактерия, вызывающая пищевые отравления",
-                    recommendedReduction: 5,
-                    riskDescription: "Патоген, продуцирующий энтеротоксины, вызывающие рвоту и диарею. Часто встречается в зерновых и молочных продуктах.",
-                    typicalTempRange: [115, 130]
-                },
-                { 
                     name: "Clostridium botulinum", 
                     dValue: 0.21,
                     zValue: 10.0, 
                     referenceTemp: 121.1,
-                    description: "Опасный патоген, продуцирующий ботулотоксин",
+                    description: "Наиболее опасный патоген, продуцирующий ботулотоксин. По опыту Tetra Pak — микроорганизм, на уничтожение которого традиционно проектируют процесс.",
                     recommendedReduction: 12,
-                    riskDescription: "Наиболее опасный патоген, продуцирует ботулотоксин, вызывающий ботулизм. Процессы стерилизации проектируются с учетом его уничтожения для низкокислотных продуктов.",
-                    typicalTempRange: [115, 130]
-                },
-                { 
-                    name: "Mycobacterium avium", 
-                    dValue: 0.5, 
-                    zValue: 7.5, 
-                    referenceTemp: 72.0,
-                    description: "Термоустойчивый патоген, может присутствовать в молочных продуктах",
-                    recommendedReduction: 5,
-                    riskDescription: "Может вызывать инфекции у людей с ослабленным иммунитетом. Устойчив к пастеризации.",
-                    typicalTempRange: [70, 85]
+                    riskDescription: "Летальный патоген. Для низкокислотных продуктов (pH>4.6) обязательна стерилизация.",
+                    typicalTempRange: [115, 130],
+                    validation: "Стандарт FDA и промышленная практика (Tetra Pak)."
                 },
                 { 
                     name: "Geobacillus stearothermophilus", 
-                    dValue: 4.0, 
+                    dValue: 4.0,
                     zValue: 9.0, 
                     referenceTemp: 121.1,
-                    description: "Высокотемпературная спорообразующая бактерия, индикатор стерильности",
+                    description: "Чрезвычайно термостойкий термофильный индикатор. Согласно Tetra Pak, используется как тест-культура для проверки эффективности UHT-оборудования.",
                     recommendedReduction: 9,
-                    riskDescription: "Чрезвычайно термостойкий индикатор. Используется для проверки эффективности работы UHT-стерилизаторов.",
-                    typicalTempRange: [115, 140]
+                    riskDescription: "Не патогенен, но служит индикатором надежности стерилизационного процесса.",
+                    typicalTempRange: [115, 140],
+                    validation: "Ключевой индикатор для валидации UHT по данным Tetra Pak."
                 },
                 { 
-                    name: "Listeria monocytogenes", 
-                    dValue: 0.2, 
+                    name: "Bacillus cereus", 
+                    dValue: 0.03, 
                     zValue: 6.0, 
-                    referenceTemp: 70.0,
-                    description: "Патогенная бактерия, устойчивая к холоду",
-                    recommendedReduction: 6,
-                    riskDescription: "Опасный патоген, может расти при низких температурах. Особенно опасен для готовых к употреблению продуктов.",
-                    typicalTempRange: [70, 85]
+                    referenceTemp: 121.1,
+                    description: "Патогенная спорообразующая бактерия",
+                    recommendedReduction: 5,
+                    riskDescription: "Вызывает пищевые отравления. Часто встречается в зерновых.",
+                    typicalTempRange: [115, 130],
+                    validation: "Научные публикации по термоустойчивости B. cereus."
                 }
             ],
             milk: [
                 { 
-                    name: "Bacillus cereus", 
-                    dValue: 0.03,
-                    zValue: 6.0, 
+                    name: "Clostridium botulinum", 
+                    dValue: 0.21,
+                    zValue: 10.0, 
                     referenceTemp: 121.1,
-                    description: "Патогенная спорообразующая бактерия, вызывающая пищевые отравления",
-                    recommendedReduction: 5,
-                    riskDescription: "Патоген, продуцирующий энтеротоксины, вызывающие рвоту и диарею. Часто встречается в молочных продуктах.",
-                    typicalTempRange: [115, 130]
+                    description: "Критический патоген для молочных продуктов. По данным Tetra Pak, вероятность его выживания в UHT-молоке крайне низка, но процесс проектируется с учетом его уничтожения.",
+                    recommendedReduction: 12,
+                    riskDescription: "Основной микроорганизм-мишень для стерилизации молока.",
+                    typicalTempRange: [115, 130],
+                    validation: "Стандарт FDA для низкокислотных продуктов. Упоминается Tetra Pak."
                 },
+                { 
+                    name: "Geobacillus stearothermophilus", 
+                    dValue: 4.0,
+                    zValue: 9.0, 
+                    referenceTemp: 121.1,
+                    description: "Индикатор для UHT-молока. Согласно Tetra Pak, споры этого микроорганизма используются для определения эффекта стерилизации UHT-оборудования.",
+                    recommendedReduction: 9,
+                    riskDescription: "Используется для валидации UHT-процессов.",
+                    typicalTempRange: [115, 140],
+                    validation: "Промышленный стандарт и практика Tetra Pak."
+                },
+                { 
+                    name: "Bacillus subtilis", 
+                    dValue: 0.8, 
+                    zValue: 7.0, 
+                    referenceTemp: 121.1,
+                    description: "Термоустойчивая спорообразующая бактерия. Указывается Tetra Pak как одна из тест-культур для UHT-оборудования.",
+                    recommendedReduction: 6,
+                    riskDescription: "Может вызывать порчу. Используется как биологический индикатор.",
+                    typicalTempRange: [115, 130],
+                    validation: "Используется в практике Tetra Pak для тестирования оборудования."
+                }
+            ],
+            dairyFreePorridge: [
                 { 
                     name: "Clostridium botulinum", 
                     dValue: 0.21,
                     zValue: 10.0, 
                     referenceTemp: 121.1,
-                    description: "Опасный патоген, продуцирующий ботулотоксин",
+                    description: "Основной патоген для низкокислотных продуктов",
                     recommendedReduction: 12,
-                    riskDescription: "Наиболее опасный патоген, продуцирует ботулотоксин, вызывающий ботулизм. Критически важный микроорганизм для стерилизации молока.",
-                    typicalTempRange: [115, 130]
-                },
-                { 
-                    name: "Mycobacterium avium", 
-                    dValue: 0.5, 
-                    zValue: 7.5, 
-                    referenceTemp: 72.0,
-                    description: "Термоустойчивый патоген, может присутствовать в молочных продуктах",
-                    recommendedReduction: 5,
-                    riskDescription: "Может вызывать инфекции у людей с ослабленным иммунитетом. Устойчив к пастеризации.",
-                    typicalTempRange: [70, 85]
+                    riskDescription: "Требует полной стерилизации при pH>4.6.",
+                    typicalTempRange: [115, 130],
+                    validation: "FDA требования для детского питания."
                 },
                 { 
                     name: "Geobacillus stearothermophilus", 
-                    dValue: 4.0, 
+                    dValue: 4.0,
                     zValue: 9.0, 
                     referenceTemp: 121.1,
-                    description: "Высокотемпературная спорообразующая бактерия, индикатор стерильности",
+                    description: "Индикатор стерильности для низкокислотных продуктов",
                     recommendedReduction: 9,
-                    riskDescription: "Чрезвычайно термостойкий индикатор. Используется для проверки эффективности работы UHT-стерилизаторов для молока.",
-                    typicalTempRange: [115, 140]
-                },
-                { 
-                    name: "Salmonella spp.", 
-                    dValue: 0.02, 
-                    zValue: 5.5, 
-                    referenceTemp: 60.0,
-                    description: "Патогенные бактерии, вызывающие сальмонеллез",
-                    recommendedReduction: 7,
-                    riskDescription: "Опасные патогены, вызывающие тяжелые пищевые отравления. Могут присутствовать в сыром молоке.",
-                    typicalTempRange: [60, 75]
-                }
-            ],
-            dairyFreePorridge: [
-                { 
-                    name: "Bacillus subtilis", 
-                    dValue: 0.05, 
-                    zValue: 7.0, 
-                    referenceTemp: 121.1,
-                    description: "Термоустойчивая спорообразующая бактерия",
-                    recommendedReduction: 6,
-                    riskDescription: "Может вызывать порчу продукта, особенно в продуктах с низкой кислотностью. Часто встречается в зерновых.",
-                    typicalTempRange: [115, 130]
-                },
-                { 
-                    name: "Geobacillus stearothermophilus", 
-                    dValue: 4.0, 
-                    zValue: 9.0, 
-                    referenceTemp: 121.1,
-                    description: "Высокотемпературная спорообразующая бактерия, индикатор стерильности",
-                    recommendedReduction: 9,
-                    riskDescription: "Чрезвычайно термостойкий индикатор. Используется для проверки эффективности работы UHT-стерилизаторов.",
-                    typicalTempRange: [115, 140]
-                },
-                { 
-                    name: "Bacillus cereus", 
-                    dValue: 0.03,
-                    zValue: 6.0, 
-                    referenceTemp: 121.1,
-                    description: "Патогенная спорообразующая бактерия, вызывающая пищевые отравления",
-                    recommendedReduction: 5,
-                    riskDescription: "Патоген, продуцирующий энтеротоксины, вызывающие рвоту и диарею. Часто встречается в зерновых продуктах.",
-                    typicalTempRange: [115, 130]
-                },
-                { 
-                    name: "Aspergillus niger", 
-                    dValue: 0.5, 
-                    zValue: 5.5, 
-                    referenceTemp: 60.0,
-                    description: "Плесень, часто встречающаяся в зерновых продуктах",
-                    recommendedReduction: 4,
-                    riskDescription: "Может вызывать порчу продукта и образование микотоксинов при неправильном хранении сырья.",
-                    typicalTempRange: [60, 75]
+                    riskDescription: "Контрольный микроорганизм для валидации.",
+                    typicalTempRange: [115, 140],
+                    validation: "Стандарт для биологических индикаторов."
                 }
             ],
             sauce: [
                 { 
                     name: "Bacillus coagulans", 
-                    dValue: 0.01,
+                    dValue: 0.05,
                     zValue: 8.0, 
                     referenceTemp: 121.1,
-                    description: "Термофильная спорообразующая бактерия",
+                    description: "Основной микроорганизм для томатных соусов",
                     recommendedReduction: 5,
-                    riskDescription: "Может вызывать порчу продукта, особенно в томатных соусах. Основной микроорганизм для томатной продукции.",
-                    typicalTempRange: [115, 130]
-                },
-                { 
-                    name: "Bacillus subtilis", 
-                    dValue: 0.05, 
-                    zValue: 7.0, 
-                    referenceTemp: 121.1,
-                    description: "Термоустойчивая спорообразующая бактерия",
-                    recommendedReduction: 6,
-                    riskDescription: "Может вызывать порчу продукта, особенно в продуктах с низкой кислотностью.",
-                    typicalTempRange: [115, 130]
-                },
-                { 
-                    name: "Aspergillus niger", 
-                    dValue: 0.5, 
-                    zValue: 5.5, 
-                    referenceTemp: 60.0,
-                    description: "Плесень, часто встречающаяся в томатных продуктах",
-                    recommendedReduction: 4,
-                    riskDescription: "Может вызывать порчу продукта и образование микотоксинов при неправильном хранении сырья.",
-                    typicalTempRange: [60, 75]
-                },
-                { 
-                    name: "Escherichia coli", 
-                    dValue: 0.1, 
-                    zValue: 5.0, 
-                    referenceTemp: 60.0,
-                    description: "Индикаторный микроорганизм санитарного состояния",
-                    recommendedReduction: 5,
-                    riskDescription: "Индикатор фекального загрязнения. Присутствие свидетельствует о нарушении санитарных условий производства.",
-                    typicalTempRange: [60, 75]
+                    riskDescription: "Вызывает порчу кислых томатных продуктов.",
+                    typicalTempRange: [115, 130],
+                    validation: "Данные по порче томатных продуктов."
                 }
             ],
             soup: [
-                { 
-                    name: "Bacillus cereus", 
-                    dValue: 0.03,
-                    zValue: 6.0, 
-                    referenceTemp: 121.1,
-                    description: "Патогенная спорообразующая бактерия, вызывающая пищевые отравления",
-                    recommendedReduction: 5,
-                    riskDescription: "Патоген, продуцирующий энтеротоксины, вызывающие рвоту и диарею. Часто встречается в супах на основе круп и овощей.",
-                    typicalTempRange: [115, 130]
-                },
                 { 
                     name: "Clostridium botulinum", 
                     dValue: 0.21,
                     zValue: 10.0, 
                     referenceTemp: 121.1,
-                    description: "Опасный патоген, продуцирующий ботулотоксин",
+                    description: "Критический патоген для супов-пюре",
                     recommendedReduction: 12,
-                    riskDescription: "Наиболее опасный патоген, продуцирует ботулотоксин, вызывающий ботулизм. Особенно актуален для низкокислотных супов-пюре.",
-                    typicalTempRange: [115, 130]
-                },
-                { 
-                    name: "Geobacillus stearothermophilus", 
-                    dValue: 4.0, 
-                    zValue: 9.0, 
-                    referenceTemp: 121.1,
-                    description: "Высокотемпературная спорообразующая бактерия, индикатор стерильности",
-                    recommendedReduction: 9,
-                    riskDescription: "Чрезвычайно термостойкий индикатор. Используется для проверки эффективности стерилизации.",
-                    typicalTempRange: [115, 140]
-                },
-                { 
-                    name: "Listeria monocytogenes", 
-                    dValue: 0.2, 
-                    zValue: 6.0, 
-                    referenceTemp: 70.0,
-                    description: "Патогенная бактерия, устойчивая к холоду",
-                    recommendedReduction: 6,
-                    riskDescription: "Опасный патоген, может расти при низких температурах. Особенно опасен для готовых к употреблению продуктов.",
-                    typicalTempRange: [70, 85]
+                    riskDescription: "Особенно опасен в низкокислотных супах.",
+                    typicalTempRange: [115, 130],
+                    validation: "Требования FDA для термической обработки."
                 }
             ]
         };
 
-        // Расчет летальности (F-значения)
-        function calculateLethality(time, temperature, zValue, referenceTemp) {
-            // Преобразуем время из секунд в минуты для расчета
-            const timeInMinutes = time / 60;
-            
-            // Расчет F-значения по формуле: F = t * 10^((T - Tref) / z)
+        // Расчет летальности (F-значения) с учетом единиц измерения
+        function calculateLethality(timeSeconds, temperature, zValue, referenceTemp) {
+            const timeInMinutes = timeSeconds / 60;
             const fValue = timeInMinutes * Math.pow(10, (temperature - referenceTemp) / zValue);
-            
             return fValue;
         }
 
-        // Расчет логарифмического снижения
+        // Расчет логарифмического снижения (используется формула, соответствующая подходу Tetra Pak: K x t = log(N0/Nt))
         function calculateLogReduction(fValue, dValue) {
+            if (dValue <= 0) {
+                console.error("Ошибка: D-значение должно быть больше 0");
+                return 0;
+            }
             return fValue / dValue;
         }
 
-        // Генерация интерпретации результатов
-        function generateInterpretation(fValue, logReduction, microorganism, productType) {
+        // Гидродинамические расчеты (ОЦЕНОЧНЫЕ, с предупреждениями)
+        function calculateHydrodynamics(flowRateLph, pipeDiameterMm, pipeLengthM, bendsCount, bendAngle, viscosityPaS) {
+            const density = 1000;
+            const flowRateM3s = flowRateLph / 1000 / 3600;
+            const pipeDiameterM = pipeDiameterMm / 1000;
+            const pipeRadiusM = pipeDiameterM / 2;
+            const crossSectionArea = Math.PI * Math.pow(pipeRadiusM, 2);
+            const flowVelocity = flowRateM3s / crossSectionArea;
+            const reynoldsNumber = (density * flowVelocity * pipeDiameterM) / viscosityPaS;
+            
+            let flowRegime;
+            if (reynoldsNumber < 2000) {
+                flowRegime = "ламинарный";
+            } else if (reynoldsNumber > 4000) {
+                flowRegime = "турбулентный";
+            } else {
+                flowRegime = "переходный";
+            }
+            
+            const bendCoefficients = {45: 15, 90: 30, 180: 60};
+            const bendCoefficient = bendCoefficients[bendAngle] || 30;
+            const equivalentLengthBends = bendsCount * bendCoefficient * pipeDiameterM;
+            const totalEquivalentLength = pipeLengthM + equivalentLengthBends;
+            const residenceTime = totalEquivalentLength / flowVelocity;
+            
+            let timeCorrectionFactor = 1.0;
+            if (reynoldsNumber < 2000) {
+                timeCorrectionFactor = 0.8;
+            } else if (reynoldsNumber > 4000) {
+                timeCorrectionFactor = 0.9;
+            }
+            
+            const correctedResidenceTime = residenceTime * timeCorrectionFactor;
+            
+            return {
+                flowVelocity: flowVelocity,
+                reynoldsNumber: reynoldsNumber,
+                flowRegime: flowRegime,
+                equivalentLengthBends: equivalentLengthBends,
+                totalEquivalentLength: totalEquivalentLength,
+                residenceTime: residenceTime,
+                correctedResidenceTime: correctedResidenceTime,
+                crossSectionArea: crossSectionArea,
+                timeCorrectionFactor: timeCorrectionFactor,
+                note: "ВАЖНО: Расчет оценочный. Реальное время пребывания определяется экспериментально с использованием трассеров."
+            };
+        }
+
+        // Генерация интерпретации результатов с учетом опыта Tetra Pak
+        function generateInterpretation(fValue, logReduction, microorganism, productType, hydrodynamics = null) {
             let interpretation = "";
             const recommendedReduction = microorganism.recommendedReduction;
             
@@ -1056,86 +1245,86 @@
             let effectivenessClass = "";
             let effectivenessText = "";
             
+            // Дополнительная проверка для UHT-микроорганизмов на соответствие типичному эффекту стерилизации 9-10 log
+            let tetraUHTNote = "";
+            const isUHTIndicator = microorganism.name.includes("Geobacillus") || microorganism.name.includes("Bacillus subtilis");
+            if (isUHTIndicator && logReduction >= 9) {
+                tetraUHTNote = `<p><strong>Соответствие практике UHT:</strong> Рассчитанное снижение (${logReduction.toFixed(1)} log) соответствует или превышает типичный эффект стерилизации современного UHT-оборудования (9–10 log).</p>`;
+            } else if (isUHTIndicator && logReduction >= 6) {
+                tetraUHTNote = `<p><strong>Оценка для UHT:</strong> Рассчитанное снижение (${logReduction.toFixed(1)} log) ниже типичного диапазона 9–10 log для валидации UHT-оборудования.</p>`;
+            }
+            
             if (logReduction >= recommendedReduction) {
                 effectivenessClass = "success-box";
-                effectivenessText = `<p><strong>Логарифмическое снижение ДОСТАТОЧНО.</strong> Рассчитанное логарифмическое снижение (${logReduction.toFixed(2)}) превышает рекомендуемое значение (${recommendedReduction}) для ${microorganism.name}.</p>`;
-                effectivenessText += `<p>Риск выживания целевого микроорганизма минимален. Параметры процесса соответствуют требованиям для данного типа продукта.</p>`;
-            } else if (logReduction >= recommendedReduction * 0.7) {
+                effectivenessText = `<p><strong>✓ Рассчитанное логарифмическое снижение ДОСТАТОЧНО для теоретической оценки.</strong> Значение ${logReduction.toFixed(2)} превышает рекомендуемое ${recommendedReduction} log для ${microorganism.name}.</p>`;
+                effectivenessText += tetraUHTNote;
+                effectivenessText += `<p><em>Примечание: Это предварительная оценка. Для подтверждения эффективности требуется экспериментальная валидация.</em></p>`;
+            } else if (logReduction >= recommendedReduction * 0.8) {
                 effectivenessClass = "recommendation-box";
-                effectivenessText = `<p><strong>Логарифмическое снижение НА ГРАНИ ДОСТАТОЧНОСТИ.</strong> Рассчитанное логарифмическое снижение (${logReduction.toFixed(2)}) близко к рекомендуемому значению (${recommendedReduction}) для ${microorganism.name}, но не достигает его.</p>`;
-                effectivenessText += `<p>Существует умеренный риск выживания целевого микроорганизма. Рекомендуется увеличить время выдержки или температуру стерилизации для обеспечения запаса безопасности.</p>`;
+                effectivenessText = `<p><strong>⚠️ Рассчитанное логарифмическое снижение НА ГРАНИ ДОСТАТОЧНОСТИ.</strong> Значение ${logReduction.toFixed(2)} близко к рекомендуемому ${recommendedReduction} log для ${microorganism.name}.</p>`;
+                effectivenessText += tetraUHTNote;
+                effectivenessText += `<p><strong>Рекомендация:</strong> Увеличьте время выдержки или температуру для создания запаса безопасности. Обязательна экспериментальная проверка.</p>`;
             } else {
                 effectivenessClass = "warning-box";
-                effectivenessText = `<p><strong>Логарифмическое снижение НЕДОСТАТОЧНО.</strong> Рассчитанное логарифмическое снижение (${logReduction.toFixed(2)}) значительно ниже рекомендуемого значения (${recommendedReduction}) для ${microorganism.name}.</p>`;
-                effectivenessText += `<p>Риск выживания целевого микроорганизма представляет серьезную угрозу. Необходимо увеличить время выдержки или температуру стерилизации.</p>`;
+                effectivenessText = `<p><strong>✗ Рассчитанное логарифмическое снижение НЕДОСТАТОЧНО.</strong> Значение ${logReduction.toFixed(2)} значительно ниже рекомендуемого ${recommendedReduction} log для ${microorganism.name}.</p>`;
+                effectivenessText += tetraUHTNote;
+                effectivenessText += `<p><strong>Требуется корректировка процесса:</strong> Увеличьте время выдержки или температуру стерилизации. Процесс требует обязательной валидации.</p>`;
             }
             
             // Оценка F-значения
             let fValueAssessment = "";
-            if (fValue < 0.1) {
-                fValueAssessment = `<p><strong>F-значение (${fValue.toFixed(4)} мин):</strong> НИЗКАЯ эффективность стерилизации. Процесс недостаточен для обеспечения безопасности продукта.</p>`;
-            } else if (fValue < 1) {
-                fValueAssessment = `<p><strong>F-значение (${fValue.toFixed(4)} мин):</strong> УМЕРЕННАЯ эффективность стерилизации. Может быть достаточной для некоторых продуктов с низким риском.</p>`;
-            } else if (fValue < 3) {
-                fValueAssessment = `<p><strong>F-значение (${fValue.toFixed(4)} мин):</strong> ХОРОШАЯ эффективность стерилизации. Соответствует стандартным требованиям для большинства продуктов.</p>`;
+            const fValueAt121 = fValue * Math.pow(10, (121.1 - microorganism.referenceTemp) / microorganism.zValue);
+            
+            if (fValueAt121 < 3) {
+                fValueAssessment = `<p><strong>F<sub>121</sub>-значение (${fValueAt121.toFixed(2)} мин):</strong> НИЗКАЯ летальность относительно 121°C. Процесс может быть недостаточен для низкокислотных продуктов.</p>`;
+            } else if (fValueAt121 < 12) {
+                fValueAssessment = `<p><strong>F<sub>121</sub>-значение (${fValueAt121.toFixed(2)} мин):</strong> УМЕРЕННАЯ летальность. Может быть достаточна для продуктов с pH<4.6.</p>`;
             } else {
-                fValueAssessment = `<p><strong>F-значение (${fValue.toFixed(4)} мин):</strong> ВЫСОКАЯ эффективность стерилизации. Обеспечивает значительный запас безопасности.</p>`;
+                fValueAssessment = `<p><strong>F<sub>121</sub>-значение (${fValueAt121.toFixed(2)} мин):</strong> ВЫСОКАЯ летальность. Соответствует требованиям для низкокислотных продуктов.</p>`;
             }
             
-            // Специфические рекомендации для типа продукта и микроорганизма
-            let specificRecommendations = `<p><strong>Рекомендации для ${getProductTypeName(productType)}:</strong> `;
-            
-            switch(microorganism.name) {
-                case 'Alicyclobacillus acidoterrestris':
-                    specificRecommendations += `Для предотвращения порчи соковых продуктов рекомендуется достижение логарифмического снижения не менее ${recommendedReduction} для ${microorganism.name}.`;
-                    break;
-                case 'Bacillus coagulans':
-                    specificRecommendations += `Термофильная спорообразующая бактерия. Для кислых продуктов рекомендуется логарифмическое снижение не менее ${recommendedReduction}.`;
-                    break;
-                case 'Lactobacillus plantarum':
-                    specificRecommendations += `Молочнокислая бактерия. Для предотвращения скисания рекомендуется логарифмическое снижение не менее ${recommendedReduction}.`;
-                    break;
-                case 'Saccharomyces cerevisiae':
-                    specificRecommendations += `Дрожжи. Для предотвращения брожения рекомендуется логарифмическое снижение не менее ${recommendedReduction}.`;
-                    break;
-                case 'Byssochlamys fulva':
-                    specificRecommendations += `Термоустойчивая плесень. Для фруктовых продуктов рекомендуется логарифмическое снижение не менее ${recommendedReduction}.`;
-                    break;
-                case 'Bacillus cereus':
-                    specificRecommendations += `Патогенная бактерия, вызывающая пищевые отравления. Рекомендуется логарифмическое снижение не менее ${recommendedReduction}.`;
-                    break;
-                case 'Clostridium botulinum':
-                    specificRecommendations += `Наиболее опасный патоген. Для низкокислотных продуктов (pH > 4.6) критически важно обеспечить логарифмическое снижение не менее ${recommendedReduction}.`;
-                    break;
-                case 'Mycobacterium avium':
-                    specificRecommendations += `Термоустойчивый патоген. Для молочных продуктов рекомендуется логарифмическое снижение не менее ${recommendedReduction}.`;
-                    break;
-                case 'Bacillus subtilis':
-                    specificRecommendations += `Термоустойчивая спорообразующая бактерия. Для безмолочных каш рекомендуется логарифмическое снижение не менее ${recommendedReduction}.`;
-                    break;
-                case 'Geobacillus stearothermophilus':
-                    specificRecommendations += `Чрезвычайно термостойкий индикатор. Для проверки эффективности UHT-стерилизаторов рекомендуется логарифмическое снижение не менее ${recommendedReduction}.`;
-                    break;
-                case 'Aspergillus niger':
-                    specificRecommendations += `Плесень. Для предотвращения порчи рекомендуется логарифмическое снижение не менее ${recommendedReduction}.`;
-                    break;
-                case 'Escherichia coli':
-                    specificRecommendations += `Индикатор санитарного состояния. Рекомендуется логарифмическое снижение не менее ${recommendedReduction}.`;
-                    break;
-                case 'Salmonella spp.':
-                    specificRecommendations += `Патогенные бактерии. Для обеспечения безопасности рекомендуется логарифмическое снижение не менее ${recommendedReduction}.`;
-                    break;
-                case 'Listeria monocytogenes':
-                    specificRecommendations += `Опасный патоген, устойчивый к холоду. Рекомендуется логарифмическое снижение не менее ${recommendedReduction}.`;
-                    break;
+            // Гидродинамические рекомендации с предупреждениями
+            let hydrodynamicRecommendations = "";
+            if (hydrodynamics) {
+                hydrodynamicRecommendations = `<div class="caution-box" style="margin-top: 15px;">
+                    <div class="caution-title">Гидродинамические параметры (оценочные):</div>
+                    <p><strong>Режим потока:</strong> ${hydrodynamics.flowRegime} (Re = ${hydrodynamics.reynoldsNumber.toFixed(0)})</p>
+                    <p><strong>Средняя скорость:</strong> ${hydrodynamics.flowVelocity.toFixed(3)} м/с</p>
+                    <p><strong>Оценочное время выдержки:</strong> ${hydrodynamics.correctedResidenceTime.toFixed(1)} сек</p>
+                    <p><strong>ВАЖНО:</strong> Это расчетное среднее время. В реальных условиях существует распределение, и часть продукта может иметь меньшее время пребывания. Обязательно определение RTD экспериментально.</p>`;
+                
+                if (hydrodynamics.reynoldsNumber < 2000) {
+                    hydrodynamicRecommendations += `<p><strong>⚠️ Внимание:</strong> Ламинарный режим потока приводит к широкому распределению времени пребывания. Наиболее быстрые частицы могут иметь время на 50-60% меньше расчетного.</p>`;
+                }
+                
+                hydrodynamicRecommendations += `</div>`;
             }
             
-            specificRecommendations += "</p>";
+            // Валидационная информация
+            let validationInfo = "";
+            if (microorganism.validation) {
+                validationInfo = `<div class="validated-data" style="margin-top: 15px;">
+                    <strong>Информация о валидации данных:</strong><br>
+                    ${microorganism.validation}
+                </div>`;
+            }
+            
+            // Рекомендации по валидации
+            let validationRecommendations = `<div class="info-box" style="margin-top: 15px;">
+                <div class="info-title">Рекомендации по валидации процесса (с учетом опыта Tetra Pak):</div>
+                <ol>
+                    <li>Проведите экспериментальное определение распределения времени пребывания (RTD) с использованием трассеров.</li>
+                    <li>Для валидации UHT-процессов используйте биологические индикаторы с высокотермостойкими спорами (например, <em>Geobacillus stearothermophilus</em>).</li>
+                    <li>Валидируйте процесс при наихудших условиях (максимальная скорость потока, минимальная температура).</li>
+                    <li>Обращайте особое внимание на качество сырья (pH, алкогольная проба, количество спор).</li>
+                    <li>Документируйте все валидационные испытания в соответствии с требованиями GMP.</li>
+                </ol>
+            </div>`;
             
             // Сборка полной интерпретации
-            interpretation = `<div class="${effectivenessClass}">${effectivenessText}${fValueAssessment}${specificRecommendations}</div>`;
+            interpretation = `${effectivenessText}${fValueAssessment}${validationInfo}${hydrodynamicRecommendations}${validationRecommendations}`;
             
-            return interpretation;
+            return `<div class="${effectivenessClass}">${interpretation}</div>`;
         }
 
         // Получение читаемого названия типа продукта
@@ -1150,14 +1339,14 @@
                 'sauce': 'Соусы',
                 'soup': 'Супы-пюре'
             };
-            
             return names[productType] || productType;
         }
 
         // Инициализация при загрузке страницы
         document.addEventListener('DOMContentLoaded', function() {
-            // Текущие параметры выбранного микроорганизма
+            // Текущие параметры
             let currentMicroorganism = null;
+            let currentHydrodynamics = null;
             
             // Элементы DOM
             const productTypeSelect = document.getElementById('productType');
@@ -1170,6 +1359,82 @@
             const microorganismDetails = document.getElementById('microorganismDetails');
             const efficiencyMessage = document.getElementById('efficiencyMessage');
             const calculationSteps = document.getElementById('calculationSteps');
+            const hydrodynamicDetails = document.getElementById('hydrodynamicDetails');
+            const validationNote = document.getElementById('validationNote');
+            
+            // Элементы геометрии
+            const geometryForm = document.getElementById('geometryForm');
+            const toggleGeometryBtn = document.getElementById('toggleGeometry');
+            const calculateTimeBtn = document.getElementById('calculateTimeBtn');
+            const geometryResults = document.getElementById('geometryResults');
+            const flowVelocityResult = document.getElementById('flowVelocityResult');
+            const reynoldsResult = document.getElementById('reynoldsResult');
+            const equivalentLengthResult = document.getElementById('equivalentLengthResult');
+            const flowRegimeResult = document.getElementById('flowRegimeResult');
+            const calculatedTimeResult = document.getElementById('calculatedTimeResult');
+            const applyTimeBtn = document.getElementById('applyTimeBtn');
+            const flowRateInput = document.getElementById('flowRate');
+            const pipeDiameterInput = document.getElementById('pipeDiameter');
+            const pipeLengthInput = document.getElementById('pipeLength');
+            const bendsCountInput = document.getElementById('bendsCount');
+            const bendAngleSelect = document.getElementById('bendAngle');
+            const viscositySelect = document.getElementById('viscosity');
+            
+            // Переключение режима геометрии
+            let geometryMode = false;
+            toggleGeometryBtn.addEventListener('click', function() {
+                geometryMode = !geometryMode;
+                geometryForm.style.display = geometryMode ? 'block' : 'none';
+                toggleGeometryBtn.textContent = geometryMode ? 'Скрыть параметры' : 'Расширенный режим';
+            });
+            
+            // Расчет времени по геометрии
+            calculateTimeBtn.addEventListener('click', function() {
+                if (!flowRateInput.value || parseFloat(flowRateInput.value) <= 0) {
+                    alert('Пожалуйста, введите корректное значение скорости потока.');
+                    flowRateInput.focus();
+                    return;
+                }
+                if (!pipeDiameterInput.value || parseFloat(pipeDiameterInput.value) <= 0) {
+                    alert('Пожалуйста, введите корректное значение диаметра трубы.');
+                    pipeDiameterInput.focus();
+                    return;
+                }
+                if (!pipeLengthInput.value || parseFloat(pipeLengthInput.value) <= 0) {
+                    alert('Пожалуйста, введите корректное значение длины трубопровода.');
+                    pipeLengthInput.focus();
+                    return;
+                }
+                
+                const flowRate = parseFloat(flowRateInput.value);
+                const pipeDiameter = parseFloat(pipeDiameterInput.value);
+                const pipeLength = parseFloat(pipeLengthInput.value);
+                const bendsCount = parseInt(bendsCountInput.value);
+                const bendAngle = parseInt(bendAngleSelect.value);
+                const viscosity = parseFloat(viscositySelect.value);
+                
+                currentHydrodynamics = calculateHydrodynamics(
+                    flowRate, pipeDiameter, pipeLength, bendsCount, bendAngle, viscosity
+                );
+                
+                flowVelocityResult.textContent = currentHydrodynamics.flowVelocity.toFixed(3) + ' м/с';
+                reynoldsResult.textContent = currentHydrodynamics.reynoldsNumber.toFixed(0);
+                equivalentLengthResult.textContent = currentHydrodynamics.totalEquivalentLength.toFixed(2) + ' м';
+                flowRegimeResult.textContent = currentHydrodynamics.flowRegime;
+                calculatedTimeResult.textContent = currentHydrodynamics.correctedResidenceTime.toFixed(1) + ' сек';
+                
+                geometryResults.style.display = 'block';
+            });
+            
+            // Применение рассчитанного времени
+            applyTimeBtn.addEventListener('click', function() {
+                if (!currentHydrodynamics) {
+                    alert('Сначала выполните расчет времени по геометрии.');
+                    return;
+                }
+                timeInput.value = currentHydrodynamics.correctedResidenceTime.toFixed(1);
+                alert(`Оценочное время выдержки установлено: ${currentHydrodynamics.correctedResidenceTime.toFixed(1)} сек\n\nВАЖНО: Это расчетное среднее значение. Реальное распределение времени пребывания определяется экспериментально.`);
+            });
             
             // Обновление списка микроорганизмов при изменении типа продукта
             productTypeSelect.addEventListener('change', function() {
@@ -1177,6 +1442,7 @@
                 microorganismSelect.innerHTML = '<option value="">-- Выберите микроорганизм --</option>';
                 microorganismInfo.style.display = 'none';
                 currentMicroorganism = null;
+                validationNote.style.display = 'none';
                 
                 if (productType && microorganismsData[productType]) {
                     microorganismsData[productType].forEach(microorganism => {
@@ -1205,10 +1471,14 @@
                             <div><strong>Типичный температурный диапазон:</strong> ${currentMicroorganism.typicalTempRange[0]}-${currentMicroorganism.typicalTempRange[1]}°C</div>
                             <div><strong>Рекомендуемое снижение:</strong> ${currentMicroorganism.recommendedReduction} log</div>
                             <div><strong>Риски:</strong> ${currentMicroorganism.riskDescription}</div>
+                            ${currentMicroorganism.validation ? `<div><strong>Валидация данных:</strong> ${currentMicroorganism.validation}</div>` : ''}
                         `;
                         microorganismInfo.style.display = 'block';
                         
-                        // Установка рекомендуемой температуры по умолчанию
+                        if (currentMicroorganism.validation && (currentMicroorganism.validation.includes("Tetra Pak") || currentMicroorganism.validation.includes("FDA") || currentMicroorganism.validation.includes("проверено"))) {
+                            validationNote.style.display = 'block';
+                        }
+                        
                         temperatureInput.value = currentMicroorganism.referenceTemp;
                     }
                 }
@@ -1216,41 +1486,34 @@
 
             // Обработка расчета
             document.getElementById('calculateBtn').addEventListener('click', function() {
-                // Валидация данных
                 if (!productTypeSelect.value) {
                     alert('Пожалуйста, выберите тип продукта.');
                     return;
                 }
-                
                 if (!microorganismSelect.value) {
                     alert('Пожалуйста, выберите целевой микроорганизм.');
                     return;
                 }
-                
                 if (!timeInput.value || parseFloat(timeInput.value) <= 0) {
                     alert('Пожалуйста, введите корректное значение времени выдержки.');
                     timeInput.focus();
                     return;
                 }
-                
                 if (!temperatureInput.value || parseFloat(temperatureInput.value) <= 0) {
                     alert('Пожалуйста, введите корректное значение температуры.');
                     temperatureInput.focus();
                     return;
                 }
                 
-                // Получение значений из формы
                 const time = parseFloat(timeInput.value);
                 const temperature = parseFloat(temperatureInput.value);
                 const productType = productTypeSelect.value;
                 
-                // Проверка, что микроорганизм выбран
                 if (!currentMicroorganism) {
                     alert('Пожалуйста, выберите целевой микроорганизм.');
                     return;
                 }
                 
-                // Выполнение расчетов
                 const fValue = calculateLethality(
                     time, 
                     temperature, 
@@ -1260,25 +1523,40 @@
                 
                 const logReduction = calculateLogReduction(fValue, currentMicroorganism.dValue);
                 
-                // Отображение результатов
                 fValueElement.textContent = fValue.toFixed(4) + ' мин';
                 logReductionElement.textContent = logReduction.toFixed(2);
                 
-                // Генерация интерпретации
                 const interpretation = generateInterpretation(
                     fValue, 
                     logReduction, 
                     currentMicroorganism, 
-                    productType
+                    productType,
+                    currentHydrodynamics
                 );
                 efficiencyMessage.innerHTML = interpretation;
                 
-                // Детали расчета
                 calculationSteps.innerHTML = `
-                    <div class="calculation-step"><strong>1. Расчет F-значения:</strong> (${time} сек / 60) × 10^((${temperature} - ${currentMicroorganism.referenceTemp}) / ${currentMicroorganism.zValue}) = ${fValue.toFixed(4)} мин</div>
-                    <div class="calculation-step"><strong>2. Расчет логарифмического снижения:</strong> ${fValue.toFixed(4)} / ${currentMicroorganism.dValue} = ${logReduction.toFixed(2)} log</div>
-                    <div class="calculation-step"><strong>3. Сравнение с рекомендуемым снижением:</strong> ${logReduction.toFixed(2)} log / ${currentMicroorganism.recommendedReduction} log = ${(logReduction / currentMicroorganism.recommendedReduction * 100).toFixed(1)}% от требуемого</div>
+                    <div class="calculation-step"><strong>1. Конвертация времени:</strong> ${time} сек = ${(time/60).toFixed(2)} мин</div>
+                    <div class="calculation-step"><strong>2. Расчет F-значения при ${temperature}°C:</strong> (${(time/60).toFixed(2)} мин) × 10^((${temperature} - ${currentMicroorganism.referenceTemp}) / ${currentMicroorganism.zValue}) = ${fValue.toFixed(4)} мин</div>
+                    <div class="calculation-step"><strong>3. Расчет логарифмического снижения:</strong> ${fValue.toFixed(4)} мин / ${currentMicroorganism.dValue} мин = ${logReduction.toFixed(2)} log</div>
+                    <div class="calculation-step"><strong>4. Сравнение с рекомендуемым:</strong> ${logReduction.toFixed(2)} log / ${currentMicroorganism.recommendedReduction} log = ${(logReduction / currentMicroorganism.recommendedReduction * 100).toFixed(1)}% от требуемого</div>
                 `;
+                
+                if (currentHydrodynamics) {
+                    hydrodynamicDetails.innerHTML = `
+                        <div class="caution-box">
+                            <div class="caution-title">Параметры гидродинамического расчета (оценочные):</div>
+                            <div class="calculation-step"><strong>Скорость потока:</strong> ${currentHydrodynamics.flowVelocity.toFixed(3)} м/с</div>
+                            <div class="calculation-step"><strong>Число Рейнольдса:</strong> ${currentHydrodynamics.reynoldsNumber.toFixed(0)} (${currentHydrodynamics.flowRegime} режим)</div>
+                            <div class="calculation-step"><strong>Общая эквивалентная длина:</strong> ${currentHydrodynamics.totalEquivalentLength.toFixed(2)} м</div>
+                            <div class="calculation-step"><strong>Коэффициент коррекции времени:</strong> ${currentHydrodynamics.timeCorrectionFactor.toFixed(2)} (оценочный)</div>
+                            <div class="calculation-step"><strong>Оценочное время выдержки:</strong> ${currentHydrodynamics.correctedResidenceTime.toFixed(1)} сек</div>
+                            <div class="calculation-step"><strong>Примечание:</strong> ${currentHydrodynamics.note}</div>
+                        </div>
+                    `;
+                } else {
+                    hydrodynamicDetails.innerHTML = '';
+                }
             });
 
             // Сохранение результатов
@@ -1298,23 +1576,30 @@
                     time: timeInput.value,
                     temperature: temperatureInput.value,
                     fValue: fValue,
-                    logReduction: logReduction
+                    logReduction: logReduction,
+                    geometryUsed: geometryMode,
+                    hydrodynamics: currentHydrodynamics ? {
+                        flowRate: flowRateInput.value,
+                        pipeDiameter: pipeDiameterInput.value,
+                        pipeLength: pipeLengthInput.value,
+                        bendsCount: bendsCountInput.value,
+                        flowRegime: currentHydrodynamics.flowRegime,
+                        reynoldsNumber: currentHydrodynamics.reynoldsNumber.toFixed(0)
+                    } : null,
+                    note: "Оценочный расчет. Требует экспериментальной валидации."
                 };
                 
                 let history = JSON.parse(localStorage.getItem('sterilizationHistory') || '[]');
                 history.unshift(calculationData);
                 localStorage.setItem('sterilizationHistory', JSON.stringify(history));
                 
-                // Переключение на вкладку истории
                 document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
                 document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
-                
                 document.querySelector('.tab[data-tab="history"]').classList.add('active');
                 document.getElementById('history').classList.add('active');
                 
                 displayHistory();
-                
-                alert("Результаты сохранены!");
+                alert("Результаты сохранены!\n\nПримечание: Это оценочный расчет. Для валидации процесса требуются экспериментальные данные.");
             });
 
             // Очистка истории
@@ -1340,12 +1625,18 @@
                     const historyItem = document.createElement('div');
                     historyItem.className = 'history-item';
                     
+                    let geometryInfo = '';
+                    if (item.geometryUsed && item.hydrodynamics) {
+                        geometryInfo = `<div><small>Геометрия: ${item.hydrodynamics.flowRate} л/ч, Ø${item.hydrodynamics.pipeDiameter} мм, ${item.hydrodynamics.flowRegime} поток</small></div>`;
+                    }
+                    
                     historyItem.innerHTML = `
                         <div class="history-header">
                             <span class="history-date">${item.timestamp}</span>
                             <span class="history-product">${item.productType}</span>
                         </div>
                         <div>Микроорганизм: ${item.microorganism}</div>
+                        ${geometryInfo}
                         <div class="history-results">
                             <div class="history-result-item">
                                 <div class="history-result-label">Температура</div>
@@ -1360,8 +1651,8 @@
                                 <div class="history-result-value">${item.fValue}</div>
                             </div>
                         </div>
+                        ${item.note ? `<div style="font-size: 0.8rem; color: #666; margin-top: 5px;">${item.note}</div>` : ''}
                     `;
-                    
                     historyListElem.appendChild(historyItem);
                 });
             }
@@ -1371,21 +1662,17 @@
             tabs.forEach(tab => {
                 tab.addEventListener('click', () => {
                     const tabId = tab.getAttribute('data-tab');
-                    
                     tabs.forEach(t => t.classList.remove('active'));
                     document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
-                    
                     tab.classList.add('active');
                     document.getElementById(tabId).classList.add('active');
-                    
                     if (tabId === 'history') {
                         displayHistory();
                     }
                 });
             });
 
-            // Инициализация истории при загрузке
-            displayHistory();
+            displayHistory(); // Инициализация истории при загрузке
         });
     </script>
 </body>
